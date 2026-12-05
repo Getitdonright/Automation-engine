@@ -1,35 +1,33 @@
-<!doctype html>
-<title>Automation-engine — Production Automation for Python Teams</title>
-<meta name="description" content="Fixed-scope implementation: one workflow, tests, docs, 30-day support. $2,500.">
-<link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
-<main style="max-width:60ch;margin:4rem auto;padding:0 1rem">
-  <header style="text-align:center;margin-bottom:3rem">
-    <h1>Automation-engine <span style="font-weight:400;color:#666">Implementation</span></h1>
-    <p style="font-size:1.2rem;color:#444">Reliable, observable workflow automation — in your repo, not a SaaS.</p>
-  </header>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wegatchu — Production-Grade Automation for Platform Teams</title>
+<meta name="description" content="Turn fragile scripts into reliable, auditable workflows. Fixed scope: $2.5k, 2 weeks, 30-day support.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d12; --fg:#e8eaf0; --muted:#8b919a;
+    --accent:#00d4aa; --accent-weak:#00d4aa22; --accent-strong:#00e8bb;
+    --card:#12161d; --card-hover:#161d2a; --border:#1f2633;
+    --radius:14px; --max:960px; --shadow:0 10px 30px -15px rgba(0,0,0,0.5);
+  }
+  @media (prefers-color-scheme: light) {
+    :root{--bg:#f8fafc;--fg:#0f172a;--muted:#475569;--card:#ffffff;--card-hover:#f1f5f9;--border:#e2e8f0;--accent:#00967a;--accent-weak:#00967a1a;--accent-strong:#007a66;}
+  }
+  *, *::before, *::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--max);margin:0 auto;padding:72px 24px 100px}
 
-  <section style="border:1px solid #ddd;border-radius:8px;padding:2rem;margin-bottom:2rem">
-    <h2>What you get for $2,500 (fixed scope)</h2>
-    <ul>
-      <li>One production-grade workflow built with <code>automation-engine</code></li>
-      <li>Unit + contract tests (CI-ready)</li>
-      <li>Markdown docs & runbooks</li>
-      <li>30 days Slack/email support</li>
-    </ul>
-    <p><strong>Stack:</strong> Python 3.10+, your existing CI, your cloud.</p>
-  </section>
-
-  <section style="text-align:center;margin:2rem 0">
-    <a href="https://calendly.com/mikeornguuu/30min"
-       style="display:inline-block;background:#0066cc;color:#fff;padding:0.75rem 1.5rem;border-radius:6px;text-decoration:none;font-weight:600">
-      Book a paid discovery call →
-    </a>
-    <p style="margin-top:1rem;color:#666;font-size:0.9rem">30 min • we scope • you decide</p>
-  </section>
-
-  <hr style="margin:3rem 0">
-
-  <footer style="text-align:center;color:#666;font-size:0.9rem">
-    <p>Built by <a href="https://github.com/Getitdonright">Getitdonright</a> · <a href="https://github.com/Getitdonright/Automation-engine">Source (MIT)</a></p>
-  </footer>
-</main>
+  /* Header */
+  header{text-align:center;margin-bottom:56px;animation:fadeUp 0.6s ease-out}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:var(--accent-weak);color:var(--accent);font-size:12px;font-weight:600;border-radius:999px;margin-bottom:20px;letter-spacing:.04em;text-transform:uppercase}
+  .badge::before{content:"";width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+  h1{font-size:clamp(32px,5.5vw,52px);font-weight:700;line-height:1.1;color:#fff;letter-spacing:-0.02em;margin-bottom:18px}
+  @media (prefers-color-scheme: light){h1{color:#0f172a}}
+  .sub{font-size:clamp(17px,2.2vw,20px);color:var(--muted);max-width:640px;margin:0 auto;line-height:1.6}
