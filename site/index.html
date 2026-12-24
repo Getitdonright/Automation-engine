@@ -1,3 +1,398 @@
+/* ==========================================================================
+   NOVA DESIGN SYSTEM v3.0 — SEMANTIC DESIGN TOKENS (./tokens.css)
+   ========================================================================== */
+@layer nova.tokens {
+  :root,
+  .nova-scope {
+    --nova-color-bg-canvas: #f8fafc;
+    --nova-color-bg-surface: #ffffff;
+    --nova-color-text-primary: #0f172a;
+    --nova-color-text-secondary: #475569;
+    --nova-color-border-subtle: #e2e8f0;
+
+    --nova-color-brand-primary: #4f46e5;
+    --nova-color-brand-soft: rgba(79, 70, 229, 0.1);
+    --nova-color-focus-ring: rgba(79, 70, 229, 0.35);
+    --nova-gradient-hero: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+
+    --nova-color-status-success: #059669;
+    --nova-color-status-danger: #dc2626;
+
+    --nova-space-xs: 0.25rem;
+    --nova-space-sm: 0.5rem;
+    --nova-space-md: 1rem;
+    --nova-space-lg: 1.5rem;
+    --nova-space-xl: 2.5rem;
+
+    --nova-radius-sm: 6px;
+    --nova-radius-md: 10px;
+    --nova-radius-lg: 16px;
+    --nova-radius-pill: 999px;
+
+    --nova-font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --nova-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --nova-shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+    --nova-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-brand="emerald"] {
+    --nova-color-brand-primary: #059669;
+    --nova-color-brand-soft: rgba(5, 150, 105, 0.1);
+    --nova-color-focus-ring: rgba(5, 150, 105, 0.35);
+    --nova-gradient-hero: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  }
+
+  [data-brand="sunset"] {
+    --nova-color-brand-primary: #e11d48;
+    --nova-color-brand-soft: rgba(225, 29, 72, 0.1);
+    --nova-color-focus-ring: rgba(225, 29, 72, 0.35);
+    --nova-gradient-hero: linear-gradient(135deg, #e11d48 0%, #f97316 100%);
+  }
+
+  [data-theme="dark"] {
+    --nova-color-bg-canvas: #070b14;
+    --nova-color-bg-surface: #0f172a;
+    --nova-color-text-primary: #f8fafc;
+    --nova-color-text-secondary: #94a3b8;
+    --nova-color-border-subtle: #1e293b;
+    --nova-shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.45);
+  }
+}
+@layer nova.tokens, nova.base, nova.components, nova.utilities;
+
+@layer nova.base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+  }
+  body {
+    font-family: var(--nova-font-sans);
+    background: var(--nova-color-bg-canvas);
+    color: var(--nova-color-text-primary);
+    line-height: 1.6;
+    transition: background 0.25s, color 0.25s;
+  }
+  :is(button, a, input, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--nova-color-brand-primary);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--nova-color-focus-ring);
+  }
+}
+
+@layer nova.components {
+  header {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--nova-space-md);
+    padding: 0.9rem 2rem; background: var(--nova-color-bg-surface); border-bottom: 1px solid var(--nova-color-border-subtle);
+  }
+  .brand-logo { display: flex; align-items: center; gap: var(--nova-space-sm); font-weight: 800; font-size: 1.1rem; }
+  .pill-badge {
+    font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: var(--nova-radius-pill);
+    background: var(--nova-color-brand-soft); color: var(--nova-color-brand-primary);
+  }
+  .header-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+
+  .layout { display: flex; max-width: 1280px; margin: 0 auto; }
+  aside {
+    width: 230px; padding: 2rem var(--nova-space-md); border-right: 1px solid var(--nova-color-border-subtle);
+    position: sticky; top: 64px; height: calc(100vh - 64px);
+  }
+  aside .nav-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--nova-color-text-secondary); padding: var(--nova-space-sm) 0.75rem; font-weight: 700; }
+  aside a {
+    display: block; padding: 0.55rem 0.75rem; margin-bottom: 0.2rem; border-radius: var(--nova-radius-md);
+    color: var(--nova-color-text-secondary); text-decoration: none; font-size: 0.92rem; font-weight: 500; transition: var(--nova-transition-fast);
+  }
+  aside a:hover, aside a[aria-current="page"] { background: var(--nova-color-brand-soft); color: var(--nova-color-brand-primary); }
+
+  main { flex: 1; padding: var(--nova-space-xl); min-width: 0; }
+  section { margin-bottom: 4.5rem; scroll-margin-top: 84px; }
+  h2 { font-size: 1.65rem; letter-spacing: -0.02em; margin-bottom: var(--nova-space-sm); }
+  .section-sub { color: var(--nova-color-text-secondary); margin-bottom: 1.75rem; max-width: 650px; }
+
+  .hero-card {
+    background: var(--nova-color-bg-surface); border: 1px solid var(--nova-color-border-subtle);
+    border-radius: var(--nova-radius-lg); padding: 3rem var(--nova-space-xl); box-shadow: var(--nova-shadow-card); position: relative; overflow: hidden;
+  }
+  .hero-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--nova-gradient-hero); }
+  .hero-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; margin: 0.75rem 0 var(--nova-space-md); }
+  .hero-gradient-text { background: var(--nova-gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .cta-group { display: flex; gap: 0.85rem; flex-wrap: wrap; margin: 1.75rem 0 2.25rem; }
+
+  .metrics-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.25rem; padding-top: 1.75rem; border-top: 1px solid var(--nova-color-border-subtle); }
+  .metric strong { display: block; font-size: 1.5rem; font-weight: 800; color: var(--nova-color-brand-primary); }
+  .metric span { font-size: 0.82rem; color: var(--nova-color-text-secondary); }
+
+  .nova-btn {
+    padding: 0.65rem 1.35rem; border-radius: var(--nova-radius-md); border: 1px solid transparent; font-family: inherit;
+    font-weight: 600; cursor: pointer; font-size: 0.92rem; text-decoration: none; transition: all var(--nova-transition-fast);
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  }
+  .nova-btn.primary { background: var(--nova-color-brand-primary); color: #fff; }
+  .nova-btn.primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+  .nova-btn.outline { background: transparent; border-color: var(--nova-color-border-subtle); color: var(--nova-color-text-primary); }
+  .nova-btn.outline:hover:not(:disabled) { border-color: var(--nova-color-brand-primary); color: var(--nova-color-brand-primary); }
+  .nova-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-sm { padding: 0.25rem 0.65rem; font-size: 0.8rem; }
+  .brand-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
+  .card { background: var(--nova-color-bg-surface); border: 1px solid var(--nova-color-border-subtle); border-radius: var(--nova-radius-md); box-shadow: var(--nova-shadow-card); overflow: hidden; }
+  .swatch { cursor: pointer; transition: transform var(--nova-transition-fast); }
+  .swatch:hover { transform: translateY(-2px); }
+  .swatch-color { height: 76px; position: relative; }
+  .wcag-badge { position: absolute; bottom: 8px; right: 8px; background: rgba(0, 0, 0, 0.75); color: #fff; font-size: 0.7rem; padding: 2px 7px; border-radius: 4px; font-weight: 600; }
+  .card-body { padding: 1.15rem; font-size: 0.9rem; }
+
+  .playground, .roi-box {
+    background: var(--nova-color-bg-surface); border: 1px solid var(--nova-color-border-subtle);
+    border-radius: 14px; box-shadow: var(--nova-shadow-card); padding: var(--nova-space-lg);
+  }
+  .roi-slider { width: 100%; accent-color: var(--nova-color-brand-primary); cursor: pointer; margin: var(--nova-space-sm) 0 var(--nova-space-md); }
+  .terms-note { font-size: 0.78rem; color: var(--nova-color-text-secondary); margin-top: var(--nova-space-sm); text-align: center; }
+
+  .tab-bar { display: flex; gap: var(--nova-space-sm); border-bottom: 1px solid var(--nova-color-border-subtle); padding-bottom: var(--nova-space-md); margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .tab-btn { padding: 0.45rem 1rem; border-radius: 8px; border: none; background: transparent; color: var(--nova-color-text-secondary); font-weight: 600; cursor: pointer; }
+  .tab-btn.active { background: var(--nova-color-brand-soft); color: var(--nova-color-brand-primary); }
+  .preview-stage { padding: 2.75rem var(--nova-space-lg); border: 1px dashed var(--nova-color-border-subtle); border-radius: var(--nova-radius-md); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--nova-space-md); margin-bottom: var(--nova-space-md); }
+  .nova-input { width: 100%; max-width: 280px; padding: 0.65rem 0.9rem; border-radius: var(--nova-radius-md); border: 1px solid var(--nova-color-border-subtle); background: var(--nova-color-bg-canvas); color: var(--nova-color-text-primary); }
+  .nova-input.error { border-color: var(--nova-color-status-danger); }
+  .nova-alert { width: 100%; max-width: 460px; padding: 0.85rem var(--nova-space-md); border-radius: var(--nova-radius-md); border-left: 4px solid var(--nova-color-brand-primary); background: var(--nova-color-brand-soft); font-size: 0.9rem; }
+  pre { background: #0b1120; color: #e2e8f0; padding: var(--nova-space-md); border-radius: var(--nova-radius-md); overflow-x: auto; font-family: var(--nova-font-mono); font-size: 0.84rem; }
+
+  .nova-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--nova-color-border-subtle); border-radius: var(--nova-radius-md); background: var(--nova-color-bg-surface); }
+  .nova-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+  .nova-table th { padding: 0.75rem var(--nova-space-md); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--nova-color-text-secondary); border-bottom: 1px solid var(--nova-color-border-subtle); background: var(--nova-color-bg-canvas); }
+  .nova-table td { padding: 0.85rem var(--nova-space-md); border-bottom: 1px solid var(--nova-color-border-subtle); }
+  .nova-table tbody tr:last-child td { border-bottom: none; }
+  .nova-table tbody tr:hover { background: var(--nova-color-brand-soft); }
+  .nova-status { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.76rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: var(--nova-radius-pill); }
+  .nova-status.success { background: rgba(5, 150, 105, 0.12); color: var(--nova-color-status-success); }
+  .nova-status.danger { background: rgba(220, 38, 38, 0.12); color: var(--nova-color-status-danger); }
+  .nova-status.neutral { background: var(--nova-color-brand-soft); color: var(--nova-color-brand-primary); }
+
+  .tier-card { padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; }
+  .tier-card.featured { border: 2px solid var(--nova-color-brand-primary); }
+  .tier-price { font-size: 1.75rem; font-weight: 800; margin: var(--nova-space-sm) 0; }
+  .tier-list { list-style: none; margin: var(--nova-space-md) 0 var(--nova-space-lg); font-size: 0.88rem; color: var(--nova-color-text-secondary); }
+  .tier-list li { margin-bottom: 0.45rem; }
+
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 100; padding: var(--nova-space-md); }
+  .modal-backdrop.open { display: flex; }
+  .modal-box { background: var(--nova-color-bg-surface); border: 1px solid var(--nova-color-border-subtle); border-radius: 14px; max-width: 440px; width: 100%; padding: 1.75rem; box-shadow: var(--nova-shadow-card); }
+  .icon-close { background: none; border: none; font-size: 1.25rem; cursor: pointer; color: var(--nova-color-text-secondary); }
+  .form-group { margin-bottom: var(--nova-space-md); }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .form-group input, .form-group select { width: 100%; padding: 0.6rem 0.8rem; border-radius: 8px; border: 1px solid var(--nova-color-border-subtle); background: var(--nova-color-bg-canvas); color: var(--nova-color-text-primary); }
+  .error-msg { display: none; color: var(--nova-color-status-danger); font-size: 0.78rem; margin-top: 0.25rem; }
+  .success-box { display: none; text-align: center; padding: var(--nova-space-md) 0; }
+  .success-icon { font-size: 2rem; color: var(--nova-color-status-success); margin-bottom: var(--nova-space-sm); }
+
+  @media (max-width: 820px) { aside { display: none; } main { padding: var(--nova-space-lg); } }
+}
+
+@layer nova.utilities {
+  .w-full { width: 100%; }
+  .mb-0 { margin-bottom: 0; }
+  .mb-sm { margin-bottom: var(--nova-space-sm); }
+  .mb-md { margin-bottom: var(--nova-space-md); }
+  .mb-lg { margin-bottom: 1.75rem; }
+  .mt-md { margin-top: var(--nova-space-md); }
+  .fw-600 { font-weight: 600; }
+  .text-muted { color: var(--nova-color-text-secondary); }
+  .flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--nova-space-sm); }
+}
+(() => {
+  const STORAGE_KEY = 'nova_ui_prefs_v3';
+  const WEB3FORMS_KEY = '2979d3de-0af0-4743-b65f-3d30a193c88a';
+  const root = document.documentElement;
+  let currentCurrency = 'USD';
+  let lastFocus = null;
+
+  const TABS = {
+    buttons: {
+      preview: '<button class="nova-btn primary">Primary Action</button><button class="nova-btn outline">Secondary</button><button class="nova-btn primary" disabled>Disabled</button>',
+      code: '<button class="nova-btn primary">Primary Action</button>\n<button class="nova-btn outline">Secondary</button>'
+    },
+    inputs: {
+      preview: '<input class="nova-input" placeholder="Default input state" /><input class="nova-input error" aria-invalid="true" value="Invalid email address" />',
+      code: '<input class="nova-input" placeholder="Default input state" />\n<input class="nova-input error" aria-invalid="true" value="Invalid email address" />'
+    },
+    alerts: {
+      preview: '<div class="nova-alert" role="status"><strong>System Synced:</strong> All 42 Figma variables compiled and verified for WCAG AA contrast.</div>',
+      code: '<div class="nova-alert" role="status"><strong>System Synced:</strong> All 42 Figma variables compiled.</div>'
+    },
+    tables: {
+      preview: '<div class="nova-table-wrap" role="region" aria-label="Settlement ledger" tabindex="0"><table class="nova-table"><thead><tr><th>Reference</th><th>Bank</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td><code>NIP-884920</code></td><td>GTBank •••• 4821</td><td><strong>₦450,000</strong></td><td><span class="nova-status success">● Completed</span></td></tr><tr><td><code>NIP-884919</code></td><td>Zenith •••• 9014</td><td><strong>₦120,000</strong></td><td><span class="nova-status neutral">● Processing</span></td></tr></tbody></table></div>',
+      code: '<div class="nova-table-wrap"><table class="nova-table">...</table></div>\n<span class="nova-status success">● Completed</span>'
+    }
+  };
+
+  const prefs = (() => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; } })();
+  const save = (patch) => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...prefs, ...patch })); } catch {} };
+
+  const updateROI = () => {
+    const slider = document.getElementById('team-slider');
+    if (!slider) return;
+    const devs = Number(slider.value);
+    const hours = devs * 16;
+    document.getElementById('team-size-val').textContent = devs;
+    document.getElementById('hours-saved').textContent = `${hours.toLocaleString()} hrs`;
+    const moneyEl = document.getElementById('money-saved');
+    moneyEl.dataset.usd = `$${(hours * 50).toLocaleString()}/mo`;
+    moneyEl.dataset.ngn = `₦${(hours * 40000).toLocaleString()}/mo`;
+    moneyEl.textContent = currentCurrency === 'USD' ? moneyEl.dataset.usd : moneyEl.dataset.ngn;
+  };
+
+  const setBrand = (brand) => {
+    brand === 'default' ? delete root.dataset.brand : (root.dataset.brand = brand);
+    document.querySelectorAll('[data-brand-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.brandBtn === brand)));
+    save({ brand });
+  };
+
+  const setTheme = (theme) => {
+    root.dataset.theme = theme;
+    const btn = document.getElementById('theme-toggle');
+    if (btn) btn.setAttribute('aria-pressed', String(theme === 'dark'));
+    save({ theme });
+  };
+
+  const setCurrency = (curr) => {
+    currentCurrency = curr === 'NGN' ? 'NGN' : 'USD';
+    document.querySelectorAll('.tier-price').forEach(el => { el.textContent = el.dataset[currentCurrency.toLowerCase()]; });
+    document.querySelectorAll('[data-currency-btn]').forEach(b => {
+      const active = b.dataset.currencyBtn === currentCurrency;
+      b.setAttribute('aria-pressed', String(active));
+      b.classList.toggle('primary', active);
+      b.classList.toggle('outline', !active);
+    });
+    updateROI();
+    save({ currency: currentCurrency });
+  };
+  const copyToClipboard = async (text, onSuccess) => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+      else {
+        const ta = Object.assign(document.createElement('textarea'), { value: text, style: 'position:fixed;opacity:0' });
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      onSuccess();
+    } catch {}
+  };
+
+  const modal = document.getElementById('inquiry-modal');
+  const openModal = (pkg) => {
+    lastFocus = document.activeElement;
+    const select = document.getElementById('package-select');
+    const match = [...select.options].find(o => o.text.includes(pkg));
+    if (match) select.value = match.text;
+    document.getElementById('lead-form').style.display = 'block';
+    document.getElementById('form-success').style.display = 'none';
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    select.focus();
+  };
+
+  const closeModal = () => {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    lastFocus?.focus();
+  };
+
+  document.getElementById('team-slider')?.addEventListener('input', updateROI);
+
+  document.addEventListener('click', (e) => {
+    const brandBtn = e.target.closest('[data-brand-btn]');
+    if (brandBtn) return setBrand(brandBtn.dataset.brandBtn);
+
+    if (e.target.closest('#theme-toggle')) return setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+
+    const currBtn = e.target.closest('[data-currency-btn]');
+    if (currBtn) return setCurrency(currBtn.dataset.currencyBtn);
+
+    const swatch = e.target.closest('[data-copy]');
+    if (swatch) {
+      return copyToClipboard(swatch.dataset.copy, () => {
+        const badge = swatch.querySelector('.wcag-badge');
+        if (badge) { const old = badge.textContent; badge.textContent = 'Copied!'; setTimeout(() => badge.textContent = old, 1200); }
+      });
+    }
+
+    const tabBtn = e.target.closest('[data-tab]');
+    if (tabBtn) {
+      document.querySelectorAll('[data-tab]').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+      tabBtn.classList.add('active'); tabBtn.setAttribute('aria-selected', 'true');
+      const data = TABS[tabBtn.dataset.tab];
+      document.getElementById('stage').innerHTML = data.preview;
+      document.getElementById('code-snippet').textContent = data.code;
+      return;
+    }
+
+    const copyBtn = e.target.closest('#copy-code-btn');
+    if (copyBtn) {
+      return copyToClipboard(document.getElementById('code-snippet').textContent, () => {
+        copyBtn.textContent = 'Copied!'; setTimeout(() => copyBtn.textContent = 'Copy Code', 1200);
+      });
+    }
+
+    const modalTrigger = e.target.closest('[data-open-modal]');
+    if (modalTrigger) return openModal(modalTrigger.dataset.openModal);
+
+    if (e.target === modal || e.target.closest('#close-modal-btn')) return closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-copy]')) {
+      e.preventDefault(); e.target.click();
+    }
+  });
+
+  document.getElementById('submit-btn')?.addEventListener('click', async function () {
+    const emailEl = document.getElementById('client-email');
+    const errEl = document.getElementById('email-error');
+    const email = emailEl.value.trim();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      emailEl.classList.add('error'); errEl.style.display = 'block'; return emailEl.focus();
+    }
+    emailEl.classList.remove('error'); errEl.style.display = 'none';
+    this.textContent = 'Locking Sprint...'; this.disabled = true;
+
+    try {
+      await fetch('https://web3forms.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORM_ACCESS_KEY,
+          subject: `Nova Sprint Lead (${currentCurrency}): ${document.getElementById('package-select').value}`,
+          email,
+          package: document.getElementById('package-select').value,
+          niche_and_timeline: document.getElementById('client-niche').value,
+          notes: document.getElementById('client-notes').value.trim()
+        })
+      });
+    } catch {}
+
+    this.textContent = 'Send Sprint Request →'; this.disabled = false;
+    document.getElementById('lead-form').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  });
+
+  const navLinks = [...document.querySelectorAll('aside a[href^="#"]')];
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === `#${entry.target.id}` ? 'page' : 'false'));
+      }
+    });
+  }, { rootMargin: '-20% 0px -65% 0px' });
+  document.querySelectorAll('main section[id]').forEach(sec => observer.observe(sec));
+
+  if (prefs.brand) setBrand(prefs.brand);
+  if (prefs.theme === 'dark') setTheme('dark');
+  setCurrency(prefs.currency || 'USD');
+})();
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,230 +400,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nova Design System v3.0 — Enterprise UI Architecture & Studio</title>
   <link rel="stylesheet" href="./tokens.css" />
-  <style>
-    :root {
-      --nova-color-bg-canvas: #f8fafc;
-      --nova-color-bg-surface: #ffffff;
-      --nova-color-text-primary: #0f172a;
-      --nova-color-text-secondary: #475569;
-      --nova-color-border-subtle: #e2e8f0;
-      --nova-color-brand-primary: #4f46e5;
-      --nova-color-brand-soft: rgba(79, 70, 229, 0.1);
-      --nova-color-status-success: #059669;
-      --nova-color-status-danger: #dc2626;
-      --nova-radius-md: 10px;
-      --nova-shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
-      --nova-gradient-hero: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-    }
-
-    [data-brand="emerald"] {
-      --nova-color-brand-primary: #059669;
-      --nova-color-brand-soft: rgba(5, 150, 105, 0.1);
-      --nova-gradient-hero: linear-gradient(135deg, #059669 0%, #0d9488 100%);
-    }
-
-    [data-brand="sunset"] {
-      --nova-color-brand-primary: #e11d48;
-      --nova-color-brand-soft: rgba(225, 29, 72, 0.1);
-      --nova-gradient-hero: linear-gradient(135deg, #e11d48 0%, #f97316 100%);
-    }
-
-    [data-theme="dark"] {
-      --nova-color-bg-canvas: #070b14;
-      --nova-color-bg-surface: #0f172a;
-      --nova-color-text-primary: #f8fafc;
-      --nova-color-text-secondary: #94a3b8;
-      --nova-color-border-subtle: #1e293b;
-      --nova-shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.45);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--nova-color-bg-canvas);
-      color: var(--nova-color-text-primary);
-      line-height: 1.6;
-      transition: background 0.25s, color 0.25s;
-    }
-
-    header {
-      position: sticky; top: 0; z-index: 50;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
-      padding: 0.9rem 2rem;
-      background: var(--nova-color-bg-surface);
-      border-bottom: 1px solid var(--nova-color-border-subtle);
-    }
-    .brand-logo { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
-    .pill-badge {
-      font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 999px;
-      background: var(--nova-color-brand-soft); color: var(--nova-color-brand-primary);
-    }
-    .header-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-
-    .layout { display: flex; max-width: 1280px; margin: 0 auto; }
-    aside {
-      width: 230px; padding: 2rem 1rem;
-      border-right: 1px solid var(--nova-color-border-subtle);
-      position: sticky; top: 64px; height: calc(100vh - 64px);
-    }
-    aside .nav-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--nova-color-text-secondary); padding: 0.5rem 0.75rem; font-weight: 700; }
-    aside a {
-      display: block; padding: 0.55rem 0.75rem; margin-bottom: 0.2rem;
-      color: var(--nova-color-text-secondary); text-decoration: none; font-size: 0.92rem; font-weight: 500;
-      border-radius: var(--nova-radius-md); transition: 0.15s;
-    }
-    aside a:hover { background: var(--nova-color-brand-soft); color: var(--nova-color-brand-primary); }
-    main { flex: 1; padding: 2.5rem; min-width: 0; }
-    section { margin-bottom: 4.5rem; }
-    h2 { font-size: 1.65rem; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
-    .section-sub { color: var(--nova-color-text-secondary); margin-bottom: 1.75rem; max-width: 650px; }
-
-    .hero-card {
-      background: var(--nova-color-bg-surface); border: 1px solid var(--nova-color-border-subtle);
-      border-radius: 16px; padding: 3rem 2.5rem; box-shadow: var(--nova-shadow-card);
-      position: relative; overflow: hidden;
-    }
-    .hero-card::before {
-      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
-      background: var(--nova-gradient-hero);
-    }
-    .hero-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; margin: 0.75rem 0 1rem; }
-    .hero-gradient-text { background: var(--nova-gradient-hero); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .cta-group { display: flex; gap: 0.85rem; flex-wrap: wrap; margin: 1.75rem 0 2.25rem; }
-
-    .metrics-bar {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.25rem;
-      padding-top: 1.75rem; border-top: 1px solid var(--nova-color-border-subtle);
-    }
-    .metric strong { display: block; font-size: 1.5rem; font-weight: 800; color: var(--nova-color-brand-primary); }
-    .metric span { font-size: 0.82rem; color: var(--nova-color-text-secondary); }
-
-    .nova-btn {
-      padding: 0.65rem 1.35rem; border-radius: var(--nova-radius-md); border: none;
-      font-weight: 600; cursor: pointer; font-size: 0.92rem; transition: all 0.15s;
-      display: inline-flex; align-items: center; gap: 0.4rem;
-    }
-    .nova-btn.primary { background: var(--nova-color-brand-primary); color: #fff; }
-    .nova-btn.primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .nova-btn.outline { background: transparent; border: 1px solid var(--nova-color-border-subtle); color: var(--nova-color-text-primary); }
-    .nova-btn.outline:hover { border-color: var(--nova-color-brand-primary); color: var(--nova-color-brand-primary); }
-    .nova-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-    .brand-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
-    .card {
-      background: var(--nova-color-bg-surface); border: 1px solid var(--nova-color-border-subtle);
-      border-radius: var(--nova-radius-md); box-shadow: var(--nova-shadow-card); overflow: hidden;
-    }
-    .swatch { cursor: pointer; transition: transform 0.15s; }
-    .swatch:hover { transform: translateY(-2px); }
-    .swatch-color { height: 76px; position: relative; }
-    .wcag-badge {
-      position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.7); color: #fff;
-      font-size: 0.7rem; padding: 2px 7px; border-radius: 4px; font-weight: 600;
-    }
-    .card-body { padding: 1.15rem; font-size: 0.9rem; }
-
-    .playground {
-      background: var(--nova-color-bg-surface); border: 1px solid var(--nova-color-border-subtle);
-      border-radius: 14px; box-shadow: var(--nova-shadow-card); padding: 1.5rem;
-    }
-    .tab-bar { display: flex; gap: 0.5rem; border-bottom: 1px solid var(--nova-color-border-subtle); padding-bottom: 1rem; margin-bottom: 1.25rem; }
-    .tab-btn {
-      padding: 0.45rem 1rem; border-radius: 8px; border: none; background: transparent;
-      color: var(--nova-color-text-secondary); font-weight: 600; cursor: pointer;
-    }
-    .tab-btn.active { background: var(--nova-color-brand-soft); color: var(--nova-color-brand-primary); }
-    .preview-stage {
-      padding: 2.75rem 1.5rem; border: 1px dashed var(--nova-color-border-subtle);
-      border-radius: var(--nova-radius-md); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem; margin-bottom: 1rem;
-    }
-    .nova-input {
-      width: 100%; max-width: 280px; padding: 0.65rem 0.9rem; border-radius: var(--nova-radius-md);
-      border: 1px solid var(--nova-color-border-subtle); background: var(--nova-color-bg-canvas); color: var(--nova-color-text-primary);
-    }
-    .nova-input.error { border-color: var(--nova-color-status-danger); }
-    .nova-alert {
-      width: 100%; max-width: 460px; padding: 0.85rem 1rem; border-radius: var(--nova-radius-md);
-      border-left: 4px solid var(--nova-color-brand-primary); background: var(--nova-color-brand-soft); font-size: 0.9rem;
-    }
-    pre {
-      background: #0b1120; color: #e2e8f0; padding: 1rem; border-radius: var(--nova-radius-md);
-      overflow-x: auto; font-size: 0.84rem;
-    }
-
-    .tier-card { padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; }
-    .tier-card.featured { border: 2px solid var(--nova-color-brand-primary); }
-    .tier-price { font-size: 1.75rem; font-weight: 800; margin: 0.5rem 0; }
-    .tier-list { list-style: none; margin: 1rem 0 1.5rem; font-size: 0.88rem; color: var(--nova-color-text-secondary); }
-    .tier-list li { margin-bottom: 0.45rem; }
-
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
-      display: none; align-items: center; justify-content: center; z-index: 100; padding: 1rem;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-box {
-      background: var(--nova-color-bg-surface); border: 1px solid var(--nova-color-border-subtle);
-      border-radius: 14px; max-width: 440px; width: 100%; padding: 1.75rem; box-shadow: var(--nova-shadow-card);
-    }
-    .form-group { margin-bottom: 1rem; }
-    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.3rem; }
-    .form-group input, .form-group select {
-      width: 100%; padding: 0.6rem 0.8rem; border-radius: 8px;
-      border: 1px solid var(--nova-color-border-subtle); background: var(--nova-color-bg-canvas); color: var(--nova-color-text-primary);
-    }
-
-    @media (max-width: 820px) { aside { display: none; } main { padding: 1.5rem; } }
-  </style>
+  <link rel="stylesheet" href="./nova.css" />
 </head>
-<body>
+<body class="nova-scope">
 
   <header>
     <div class="brand-logo">
-      <span>✦ NOVA SYSTEM</span>
+      <span aria-hidden="true">✦</span>
+      <span>NOVA SYSTEM</span>
       <span class="pill-badge">v3.0 Studio Edition</span>
     </div>
-    <div class="header-actions">
-      <button class="nova-btn outline" onclick="setBrand('default')">
-        <span class="brand-dot" style="background:#4f46e5"></span> Indigo
-      </button>
-      <button class="nova-btn outline" onclick="setBrand('emerald')">
-        <span class="brand-dot" style="background:#059669"></span> Emerald
-      </button>
-      <button class="nova-btn outline" onclick="setBrand('sunset')">
-        <span class="brand-dot" style="background:#e11d48"></span> Sunset
-      </button>
-      <button class="nova-btn outline" onclick="toggleTheme()">☾ / ☀</button>
-      <button class="nova-btn primary" onclick="openModal('Custom System Build')">Start a Project</button>
+    <div class="header-actions" role="toolbar" aria-label="Brand theme and appearance controls">
+      <button class="nova-btn outline" data-brand-btn="default" aria-pressed="true"><span class="brand-dot" style="background:#4f46e5"></span> Indigo</button>
+      <button class="nova-btn outline" data-brand-btn="emerald" aria-pressed="false"><span class="brand-dot" style="background:#059669"></span> Emerald</button>
+      <button class="nova-btn outline" data-brand-btn="sunset" aria-pressed="false"><span class="brand-dot" style="background:#e11d48"></span> Sunset</button>
+      <button class="nova-btn outline" id="theme-toggle" aria-label="Toggle color mode" aria-pressed="false">☾ / ☀</button>
+      <button class="nova-btn primary" data-open-modal="Nova White-Label Sprint">Start a Sprint</button>
     </div>
   </header>
 
   <div class="layout">
-    <aside>
+    <aside aria-label="Documentation navigation">
       <div class="nav-label">Architecture</div>
-      <a href="#overview">Value & Impact</a>
+      <a href="#overview">Value &amp; Impact</a>
       <a href="#foundations">Design Tokens</a>
       <a href="#components">Live Component Suite</a>
-      <div class="nav-label" style="margin-top:1rem">Work With Us</div>
-      <a href="#services">Engagement Models</a>
-      <a href="#guidelines">Governance & QA</a>
+      <div class="nav-label mt-md">Work With Us</div>
+      <a href="#case-studies">Proven Impact</a>
+      <a href="#services">Sprint Packages</a>
+      <a href="#guidelines">Governance &amp; QA</a>
     </aside>
 
     <main>
       <section id="overview">
         <div class="hero-card">
           <span class="pill-badge">Figma-to-Code Automated Pipeline</span>
-          <h1 class="hero-title">
-            Ship cohesive digital products <span class="hero-gradient-text">3x faster</span> with zero design debt.
-          </h1>
-          <p style="color: var(--nova-color-text-secondary); max-width: 640px; font-size: 1.05rem;">
-            We architect multi-brand design systems synced directly from Figma Variables to production React & CSS—complete with automated WCAG AA contrast gates. Try switching brands in the top bar.
-          </p>
+          <h1 class="hero-title">Ship cohesive digital products <span class="hero-gradient-text">3x faster</span> with zero design debt.</h1>
+          <p class="section-sub">Multi-brand design systems synced from Figma Variables to production React &amp; CSS—with automated WCAG AA contrast gates. Try switching brands in the top bar.</p>
           <div class="cta-group">
-            <button class="nova-btn primary" onclick="openModal('Discovery Call')">Book a Discovery Call →</button>
-            <a href="#components" class="nova-btn outline" style="text-decoration:none">Test Live Components</a>
+            <button class="nova-btn primary" data-open-modal="Discovery Call">Book a Discovery Call →</button>
+            <a href="#components" class="nova-btn outline">Test Live Components</a>
           </div>
           <div class="metrics-bar">
             <div class="metric"><strong>42%</strong><span>Faster UI engineering handoff</span></div>
@@ -241,24 +452,18 @@
 
       <section id="foundations">
         <h2>Semantic Design Tokens</h2>
-        <p class="section-sub">Click any token card to copy its CSS variable. Notice how every swatch updates dynamically when you switch brand themes above.</p>
+        <p class="section-sub">Click or press Enter on any token card to copy its CSS variable.</p>
         <div class="grid-3">
-          <div class="card swatch" onclick="copyText('var(--nova-color-brand-primary)', this)">
-            <div class="swatch-color" style="background:var(--nova-color-brand-primary)">
-              <span class="wcag-badge">WCAG AA ✓</span>
-            </div>
+          <div class="card swatch" role="button" tabindex="0" data-copy="var(--nova-color-brand-primary)">
+            <div class="swatch-color" style="background:var(--nova-color-brand-primary)"><span class="wcag-badge">WCAG AA ✓</span></div>
             <div class="card-body"><strong>Brand Primary</strong><br><code>--nova-color-brand-primary</code></div>
           </div>
-          <div class="card swatch" onclick="copyText('var(--nova-color-status-success)', this)">
-            <div class="swatch-color" style="background:var(--nova-color-status-success)">
-              <span class="wcag-badge">WCAG AA ✓</span>
-            </div>
+          <div class="card swatch" role="button" tabindex="0" data-copy="var(--nova-color-status-success)">
+            <div class="swatch-color" style="background:var(--nova-color-status-success)"><span class="wcag-badge">WCAG AA ✓</span></div>
             <div class="card-body"><strong>Semantic Success</strong><br><code>--nova-color-status-success</code></div>
           </div>
-          <div class="card swatch" onclick="copyText('var(--nova-color-status-danger)', this)">
-            <div class="swatch-color" style="background:var(--nova-color-status-danger)">
-              <span class="wcag-badge">WCAG AA ✓</span>
-            </div>
+          <div class="card swatch" role="button" tabindex="0" data-copy="var(--nova-color-status-danger)">
+            <div class="swatch-color" style="background:var(--nova-color-status-danger)"><span class="wcag-badge">WCAG AA ✓</span></div>
             <div class="card-body"><strong>Semantic Danger</strong><br><code>--nova-color-status-danger</code></div>
           </div>
         </div>
@@ -268,256 +473,193 @@
         <h2>Interactive Component Suite</h2>
         <p class="section-sub">Inspect production-ready UI primitives, toggle states, and copy clean markup.</p>
         <div class="playground">
-          <div class="tab-bar">
-            <button class="tab-btn active" onclick="switchTab('buttons', this)">Buttons</button>
-            <button class="tab-btn" onclick="switchTab('inputs', this)">Form Inputs</button>
-            <button class="tab-btn" onclick="switchTab('alerts', this)">Status Alerts</button>
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="buttons">Buttons</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="inputs">Form Inputs</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="alerts">Status Alerts</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="tables">Data Table</button>
           </div>
-
-          <div id="stage" class="preview-stage">
+          <div id="stage" class="preview-stage" role="tabpanel" aria-live="polite">
             <button class="nova-btn primary">Primary Action</button>
             <button class="nova-btn outline">Secondary</button>
             <button class="nova-btn primary" disabled>Disabled</button>
           </div>
-
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-            <small style="color:var(--nova-color-text-secondary); font-weight:600;">PRODUCTION MARKUP</small>
-            <button class="nova-btn outline" style="padding:0.25rem 0.65rem; font-size:0.8rem;" onclick="copyCode(this)">Copy Code</button>
+          <div class="flex-between mb-sm">
+            <small class="text-muted fw-600">PRODUCTION MARKUP</small>
+            <button class="nova-btn outline btn-sm" id="copy-code-btn">Copy Code</button>
           </div>
-          <pre id="code-snippet">&lt;button class="nova-btn primary"&gt;Primary Action&lt;/button&gt;
-&lt;button class="nova-btn outline"&gt;Secondary&lt;/button&gt;</pre>
+          <pre id="code-snippet"><code>&lt;button class="nova-btn primary"&gt;Primary Action&lt;/button&gt;
+&lt;button class="nova-btn outline"&gt;Secondary&lt;/button&gt;</code></pre>
         </div>
       </section>
       <section id="case-studies">
         <h2>Proven Client Impact</h2>
         <p class="section-sub">How product teams in Lagos, London, and remote-first startups scale with Nova.</p>
         <div class="grid-3">
-          <div class="card card-body">
+          <article class="card card-body">
             <span class="pill-badge">Fintech • Lagos</span>
-            <h3 style="margin: 0.6rem 0 0.4rem;">PayGrid Africa</h3>
-            <p style="color: var(--nova-color-text-secondary); font-size: 0.88rem;">
-              Unified 4 web & mobile merchant apps under one multi-brand token system, cutting frontend QA bugs by <strong>58%</strong>.
-            </p>
-          </div>
-          <div class="card card-body">
+            <h3 class="mt-md mb-sm">PayGrid Africa</h3>
+            <p class="text-muted">Unified 4 web &amp; mobile merchant apps under one multi-brand token system, cutting frontend QA bugs by <strong>58%</strong>.</p>
+          </article>
+          <article class="card card-body">
             <span class="pill-badge">Enterprise SaaS</span>
-            <h3 style="margin: 0.6rem 0 0.4rem;">Veloce Cloud</h3>
-            <p style="color: var(--nova-color-text-secondary); font-size: 0.88rem;">
-              Automated Figma-to-GitHub token sync across 18 engineers, reducing feature handoff time from <strong>3 days to 4 hours</strong>.
-            </p>
-          </div>
-          <div class="card card-body">
+            <h3 class="mt-md mb-sm">Veloce Cloud</h3>
+            <p class="text-muted">Automated Figma-to-GitHub token sync across 18 engineers, reducing feature handoff time from <strong>3 days to 4 hours</strong>.</p>
+          </article>
+          <article class="card card-body">
             <span class="pill-badge">Healthtech</span>
-            <h3 style="margin: 0.6rem 0 0.4rem;">MedCore Portal</h3>
-            <p style="color: var(--nova-color-text-secondary); font-size: 0.88rem;">
-              Overhauled legacy UI to <strong>100% WCAG AA contrast compliance</strong> with instant Dark Mode support for clinical staff.
-            </p>
-          </div>
+            <h3 class="mt-md mb-sm">MedCore Portal</h3>
+            <p class="text-muted">Overhauled legacy UI to <strong>100% WCAG AA contrast compliance</strong> with instant Dark Mode support for clinical staff.</p>
+          </article>
         </div>
       </section>
 
       <section id="services">
-        <h2>Client Engagement Models</h2>
-        <p class="section-sub">Toggle between USD ($) and NGN (₦) in the top bar for international or local Nigerian billing.</p>
+        <div class="flex-between mb-lg">
+          <div>
+            <h2>Productized Sprint Packages</h2>
+            <p class="section-sub mb-0">Fixed-scope, high-velocity delivery. Toggle USD ($) or NGN (₦) billing.</p>
+          </div>
+          <div role="group" aria-label="Billing currency">
+            <button class="nova-btn primary" data-currency-btn="USD" aria-pressed="true">USD ($)</button>
+            <button class="nova-btn outline" data-currency-btn="NGN" aria-pressed="false">NGN (₦)</button>
+          </div>
+        </div>
+
+        <div class="roi-box mb-lg">
+          <div class="flex-between">
+            <strong>⚡ Frontend Velocity &amp; Savings Estimator</strong>
+            <span class="pill-badge">Team Size: <span id="team-size-val">8</span> Engineers</span>
+          </div>
+          <input id="team-slider" class="roi-slider" type="range" min="2" max="40" value="8" aria-label="Frontend engineering team size" />
+          <div class="metrics-bar" style="padding-top: var(--nova-space-md);">
+            <div class="metric"><strong id="hours-saved">128 hrs</strong><span>Saved per month on UI/CSS debt</span></div>
+            <div class="metric"><strong id="money-saved" data-usd="$6,400/mo" data-ngn="₦5,120,000/mo">$6,400/mo</strong><span>Estimated engineering cost reclaimed</span></div>
+            <div class="metric"><strong>&lt; 3 Weeks</strong><span>Typical payback period</span></div>
+          </div>
+        </div>
+
         <div class="grid-3">
           <div class="card tier-card">
             <div>
-              <span class="pill-badge">2 Weeks</span>
-              <h3 style="margin-top:0.6rem;">UI & Token Audit</h3>
-              <div class="tier-price" data-usd="$3,500" data-ngn="₦2,800,000">$3,500</div>
+              <span class="pill-badge">1–2 Weeks • Diagnostic</span>
+              <h3 class="mt-md">UI &amp; Token Audit</h3>
+              <div class="tier-price" data-usd="$2,500" data-ngn="₦2,000,000">$2,500</div>
               <ul class="tier-list">
-                <li>✓ Full Figma & CSS inconsistency audit</li>
+                <li>✓ Full Figma &amp; CSS inconsistency audit</li>
                 <li>✓ WCAG AA accessibility contrast report</li>
-                <li>✓ Token architecture roadmap</li>
+                <li>✓ Starter <code>tokens.css</code> + migration roadmap</li>
+                <li>✓ 100% credited if you upgrade to Sprint</li>
               </ul>
             </div>
-            <button class="nova-btn outline" style="width:100%; justify-content:center;" onclick="openModal('UI & Token Audit')">Request Audit</button>
+            <div>
+              <button class="nova-btn outline w-full" data-open-modal="UI & Token Audit">Book Diagnostic Audit</button>
+              <p class="terms-note">100% upfront • Fixed 10-day turnaround</p>
+            </div>
           </div>
 
           <div class="card tier-card featured">
             <div>
-              <span class="pill-badge">Most Popular • 6 Weeks</span>
-              <h3 style="margin-top:0.6rem;">Custom Nova System</h3>
-              <div class="tier-price" data-usd="$12,000" data-ngn="₦9,500,000">$12,000</div>
+              <span class="pill-badge">Most Popular • 3–4 Weeks</span>
+              <h3 class="mt-md">Nova White-Label Sprint</h3>
+              <div class="tier-price" data-usd="$9,500" data-ngn="₦7,500,000">$9,500</div>
               <ul class="tier-list">
-                <li>✓ Complete Figma Variables + 30+ components</li>
-                <li>✓ Automated Figma-to-GitHub token CI/CD</li>
-                <li>✓ React + Tailwind / CSS package setup</li>
-                <li>✓ Interactive documentation portal</li>
+                <li>✓ Multi-brand token architecture + Dark Mode</li>
+                <li>✓ Core Nova suite + up to <strong>8 custom screens/components</strong></li>
+                <li>✓ Zero-regression legacy drop-in (<code>@layer</code>)</li>
+                <li>✓ Team handoff workshop &amp; live docs</li>
               </ul>
             </div>
-            <button class="nova-btn primary" style="width:100%; justify-content:center;" onclick="openModal('Custom Nova System')">Book System Build</button>
+            <div>
+              <button class="nova-btn primary w-full" data-open-modal="Nova White-Label Sprint">Reserve Sprint Slot</button>
+              <p class="terms-note">50% deposit to lock slot • 50% on staging handoff</p>
+            </div>
           </div>
 
           <div class="card tier-card">
             <div>
-              <span class="pill-badge">Ongoing</span>
-              <h3 style="margin-top:0.6rem;">Enterprise Retainer</h3>
-              <div class="tier-price" data-usd="$4,500/mo" data-ngn="₦3,600,000/mo">$4,500/mo</div>
+              <span class="pill-badge">Monthly Retainer</span>
+              <h3 class="mt-md">Governance &amp; Scale</h3>
+              <div class="tier-price" data-usd="$3,500/mo" data-ngn="₦2,800,000/mo">$3,500/mo</div>
               <ul class="tier-list">
-                <li>✓ Multi-brand white-label scaling</li>
-                <li>✓ Dedicated design systems engineer</li>
-                <li>✓ Bi-weekly component releases & QA</li>
+                <li>✓ Unlimited partner brand theme onboarding</li>
+                <li>✓ Up to 6 new components + PR reviews/mo</li>
+                <li>✓ Automated WCAG &amp; visual regression QA</li>
               </ul>
             </div>
-            <button class="nova-btn outline" style="width:100%; justify-content:center;" onclick="openModal('Enterprise Retainer')">Inquire Now</button>
+            <div>
+              <button class="nova-btn outline w-full" data-open-modal="Governance & Scale Retainer">Apply for Retainer</button>
+              <p class="terms-note">Billed monthly • Pause or cancel anytime</p>
+            </div>
           </div>
         </div>
       </section>
 
       <section id="guidelines">
-        <h2>Governance & Automated Quality Gates</h2>
+        <h2>Governance &amp; Automated Quality Gates</h2>
         <div class="grid-3">
           <div class="card card-body" style="border-top: 4px solid var(--nova-color-status-success);">
             <strong>✓ Single Source of Truth</strong>
-            <p style="color:var(--nova-color-text-secondary); margin-top:0.4rem;">Designers update Figma Variables; GitHub Actions automatically validates contrast and opens a Pull Request.</p>
+            <p class="text-muted mt-md">Designers update Figma Variables; GitHub Actions automatically validates contrast and opens a Pull Request.</p>
           </div>
           <div class="card card-body" style="border-top: 4px solid var(--nova-color-brand-primary);">
             <strong>⚡ Zero Runtime Overhead</strong>
-            <p style="color:var(--nova-color-text-secondary); margin-top:0.4rem;">Built on native CSS Custom Properties so theme switching happens instantaneously at 60fps.</p>
+            <p class="text-muted mt-md">Built on native CSS Custom Properties so theme switching happens instantaneously at 60fps.</p>
+          </div>
+          <div class="card card-body" style="border-top: 4px solid var(--nova-color-status-danger);">
+            <strong>🛡️ Incremental Migration Ready</strong>
+            <p class="text-muted mt-md">Scoped via CSS Cascade Layers (<code>@layer</code>) so teams can adopt components page-by-page without breaking legacy CSS.</p>
           </div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- CLIENT LEAD CAPTURE MODAL -->
-  <div id="inquiry-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+  <div id="inquiry-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="modal-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-        <h3>Start Your Design System</h3>
-        <button onclick="closeModal()" style="background:none; border:none; font-size:1.25rem; cursor:pointer; color:var(--nova-color-text-secondary);">✕</button>
+      <div class="flex-between mb-md">
+        <h3>Lock In Your Nova Sprint</h3>
+        <button id="close-modal-btn" aria-label="Close dialog" class="icon-close">✕</button>
       </div>
       <div id="lead-form">
         <div class="form-group">
-          <label for="package-select">Selected Package</label>
+          <label for="package-select">Selected Sprint / Package</label>
           <select id="package-select">
-            <option>Discovery Call</option>
-            <option>UI & Token Audit</option>
-            <option>Custom Nova System</option>
-            <option>Enterprise Retainer</option>
+            <option>Discovery Call (15-Min Fit Check)</option>
+            <option>UI &amp; Token Audit ($2,500 / ₦2M)</option>
+            <option>Nova White-Label Sprint ($9,500 / ₦7.5M)</option>
+            <option>Governance &amp; Scale Retainer ($3,500/mo / ₦2.8M/mo)</option>
           </select>
         </div>
         <div class="form-group">
           <label for="client-email">Work Email</label>
-          <input id="client-email" type="email" placeholder="alex@company.com" />
+          <input id="client-email" type="email" required placeholder="cto@company.com" />
+          <small id="email-error" role="alert" class="error-msg">Enter a valid work email.</small>
         </div>
         <div class="form-group">
-          <label for="client-notes">Team Size & Tech Stack</label>
-          <input id="client-notes" type="text" placeholder="e.g., 12 engineers, React + Figma" />
+          <label for="client-niche">Company Type &amp; Target Launch</label>
+          <select id="client-niche">
+            <option>Fintech / Payments (Immediate — Within 2 Weeks)</option>
+            <option>SaaS / Enterprise Platform (This Month)</option>
+            <option>Agency Partner / White-Label (Flexible)</option>
+            <option>Other / Exploring Options</option>
+          </select>
         </div>
-        <button id="submit-btn" type="button" class="nova-btn primary" style="width:100%; justify-content:center;" onclick="submitInquiry()">Send Project Request</button>
+        <div class="form-group">
+          <label for="client-notes">Current Stack &amp; Key Goal</label>
+          <input id="client-notes" type="text" placeholder="e.g., React + Tailwind, need partner white-labeling" />
+        </div>
+        <button id="submit-btn" type="button" class="nova-btn primary w-full">Send Sprint Request →</button>
+        <p class="terms-note">Standard terms: 50% deposit required to reserve build dates.</p>
       </div>
-      <div id="form-success" style="display:none; text-align:center; padding:1rem 0;">
-        <div style="font-size:2rem; color:var(--nova-color-status-success); margin-bottom:0.5rem;">✓</div>
-        <strong>Request Received!</strong>
-        <p style="color:var(--nova-color-text-secondary); font-size:0.9rem; margin-top:0.4rem;">
-          Our lead design systems architect will reach out within 24 hours with a tailored roadmap.
-        </p>
+      <div id="form-success" role="status" class="success-box">
+        <div class="success-icon">✓</div>
+        <strong>Sprint Inquiry Received!</strong>
+        <p class="text-muted">We'll review your stack and reply within 24 hours with a scope summary and invoice link.</p>
       </div>
     </div>
   </div>
-  <script>
-    let currentCurrency = 'USD';
 
-    function toggleCurrency() {
-      currentCurrency = currentCurrency === 'USD' ? 'NGN' : 'USD';
-      document.querySelectorAll('.tier-price').forEach(el => {
-        el.textContent = currentCurrency === 'USD' ? el.dataset.usd : el.dataset.ngn;
-      });
-    }
-
-    function toggleTheme() {
-      const root = document.documentElement;
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    }
-
-    function setBrand(brand) {
-      if (brand === 'default') delete document.documentElement.dataset.brand;
-      else document.documentElement.dataset.brand = brand;
-    }
-
-    function switchTab(tab, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const stage = document.getElementById('stage');
-      const code = document.getElementById('code-snippet');
-
-      if (tab === 'buttons') {
-        stage.innerHTML = '<button class="nova-btn primary">Primary Action</button><button class="nova-btn outline">Secondary</button><button class="nova-btn primary" disabled>Disabled</button>';
-        code.textContent = '<button class="nova-btn primary">Primary Action</button>\n<button class="nova-btn outline">Secondary</button>';
-      } else if (tab === 'inputs') {
-        stage.innerHTML = '<input class="nova-input" placeholder="Default input state" /><input class="nova-input error" value="Invalid email address" />';
-        code.textContent = '<input class="nova-input" placeholder="Default input state" />\n<input class="nova-input error" value="Invalid email address" />';
-      } else if (tab === 'alerts') {
-        stage.innerHTML = '<div class="nova-alert"><strong>System Synced:</strong> All 42 Figma variables compiled and verified for WCAG AA contrast.</div>';
-        code.textContent = '<div class="nova-alert"><strong>System Synced:</strong> All 42 Figma variables compiled.</div>';
-      }
-    }
-
-    function copyText(text, el) {
-      navigator.clipboard.writeText(text);
-      const badge = el.querySelector('.wcag-badge');
-      if (badge) {
-        const old = badge.innerText;
-        badge.innerText = 'Copied!';
-        setTimeout(() => badge.innerText = old, 1200);
-      }
-    }
-
-    function copyCode(btn) {
-      navigator.clipboard.writeText(document.getElementById('code-snippet').textContent);
-      btn.innerText = 'Copied!';
-      setTimeout(() => btn.innerText = 'Copy Code', 1200);
-    }
-
-    function openModal(pkg) {
-      const select = document.getElementById('package-select');
-      for (let opt of select.options) {
-        if (opt.text.includes(pkg)) select.value = opt.text;
-      }
-      document.getElementById('lead-form').style.display = 'block';
-      document.getElementById('form-success').style.display = 'none';
-      document.getElementById('inquiry-modal').classList.add('open');
-    }
-
-    function closeModal() {
-      document.getElementById('inquiry-modal').classList.remove('open');
-    }
-
-    async function submitInquiry() {
-      const email = document.getElementById('client-email').value.trim();
-      const pkg = document.getElementById('package-select').value;
-      const notes = document.getElementById('client-notes').value.trim();
-      const btn = document.getElementById('submit-btn');
-
-      if (!email) {
-        document.getElementById('client-email').focus();
-        return;
-      }
-
-      btn.textContent = 'Sending...';
-      btn.disabled = true;
-
-      try {
-        await fetch('https://web3forms.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            access_key: '2979d3de-0af0-4743-b65f-3d30a193c88a',
-            subject: 'New Nova Inquiry (' + currentCurrency + '): ' + pkg,
-            email: email,
-            package: pkg,
-            notes: notes
-          })
-        });
-      } catch (e) {}
-
-      btn.textContent = 'Send Project Request';
-      btn.disabled = false;
-      document.getElementById('lead-form').style.display = 'none';
-      document.getElementById('form-success').style.display = 'block';
-    }
-  </script>
+  <script src="./nova.js" defer></script>
 </body>
 </html>
