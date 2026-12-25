@@ -1,3 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Design System v3.0 — Enterprise UI Architecture & Studio</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./nova.css" />
+</head>
+<body class="nova-scope">
+
+  <header>
+    <div class="brand-logo">
+      <span aria-hidden="true">✦</span>
+      <span>NOVA SYSTEM</span>
+      <span class="pill-badge">v3.0 Studio Edition</span>
+    </div>
+    <div class="header-actions" role="toolbar" aria-label="Brand theme and appearance controls">
+      <button class="nova-btn outline" data-brand-btn="default" aria-pressed="true"><span class="brand-dot" style="background:#4f46e5"></span> Indigo</button>
+      <button class="nova-btn outline" data-brand-btn="emerald" aria-pressed="false"><span class="brand-dot" style="background:#059669"></span> Emerald</button>
+      <button class="nova-btn outline" data-brand-btn="sunset" aria-pressed="false"><span class="brand-dot" style="background:#e11d48"></span> Sunset</button>
+      <button class="nova-btn outline" id="theme-toggle" aria-label="Toggle color mode" aria-pressed="false">☾ / ☀</button>
+      <button class="nova-btn primary" data-open-modal="Nova White-Label Sprint">Start a Sprint</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside aria-label="Documentation navigation">
+      <div class="nav-label">Architecture</div>
+      <a href="#overview">Value &amp; Impact</a>
+      <a href="#foundations">Design Tokens</a>
+      <a href="#components">Live Component Suite</a>
+      <div class="nav-label mt-md">Work With Us</div>
+      <a href="#case-studies">Proven Impact</a>
+      <a href="#services">Sprint Packages</a>
+      <a href="#guidelines">Governance &amp; QA</a>
+    </aside>
+
+    <main>
+      <section id="overview">
+        <div class="hero-card">
+          <span class="pill-badge">Figma-to-Code Automated Pipeline</span>
+          <h1 class="hero-title">Ship cohesive digital products <span class="hero-gradient-text">3x faster</span> with zero design debt.</h1>
+          <p class="section-sub">Multi-brand design systems synced from Figma Variables to production React &amp; CSS—with automated WCAG AA contrast gates. Try switching brands in the top bar.</p>
+          <div class="cta-group">
+            <button class="nova-btn primary" data-open-modal="Discovery Call">Book a Discovery Call →</button>
+            <a href="#components" class="nova-btn outline">Test Live Components</a>
+          </div>
+          <div class="metrics-bar">
+            <div class="metric"><strong>42%</strong><span>Faster UI engineering handoff</span></div>
+            <div class="metric"><strong>100%</strong><span>Automated WCAG AA contrast pass</span></div>
+            <div class="metric"><strong>&lt; 4 KB</strong><span>Zero-dependency CSS token core</span></div>
+            <div class="metric"><strong>Multi-Brand</strong><span>Instant white-label re-theming</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="foundations">
+        <h2>Semantic Design Tokens</h2>
+        <p class="section-sub">Click or press Enter on any token card to copy its CSS variable.</p>
+        <div class="grid-3">
+          <div class="card swatch" role="button" tabindex="0" data-copy="var(--nova-color-brand-primary)">
+            <div class="swatch-color" style="background:var(--nova-color-brand-primary)"><span class="wcag-badge">WCAG AA ✓</span></div>
+            <div class="card-body"><strong>Brand Primary</strong><br><code>--nova-color-brand-primary</code></div>
+          </div>
+          <div class="card swatch" role="button" tabindex="0" data-copy="var(--nova-color-status-success)">
+            <div class="swatch-color" style="background:var(--nova-color-status-success)"><span class="wcag-badge">WCAG AA ✓</span></div>
+            <div class="card-body"><strong>Semantic Success</strong><br><code>--nova-color-status-success</code></div>
+          </div>
+          <div class="card swatch" role="button" tabindex="0" data-copy="var(--nova-color-status-danger)">
+            <div class="swatch-color" style="background:var(--nova-color-status-danger)"><span class="wcag-badge">WCAG AA ✓</span></div>
+            <div class="card-body"><strong>Semantic Danger</strong><br><code>--nova-color-status-danger</code></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="components">
+        <h2>Interactive Component Suite</h2>
+        <p class="section-sub">Inspect production-ready UI primitives, toggle states, and copy clean markup.</p>
+        <div class="playground">
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="buttons">Buttons</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="inputs">Form Inputs</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="alerts">Status Alerts</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="tables">Data Table</button>
+          </div>
+          <div id="stage" class="preview-stage" role="tabpanel" aria-live="polite">
+            <button class="nova-btn primary">Primary Action</button>
+            <button class="nova-btn outline">Secondary</button>
+            <button class="nova-btn primary" disabled>Disabled</button>
+          </div>
+          <div class="flex-between mb-sm">
+            <small class="text-muted fw-600">PRODUCTION MARKUP</small>
+            <button class="nova-btn outline btn-sm" id="copy-code-btn">Copy Code</button>
+          </div>
+          <pre id="code-snippet"><code>&lt;button class="nova-btn primary"&gt;Primary Action&lt;/button&gt;
+&lt;button class="nova-btn outline"&gt;Secondary&lt;/button&gt;</code></pre>
+        </div>
+      </section>
 /* ==========================================================================
    NOVA DESIGN SYSTEM v3.0 — SEMANTIC DESIGN TOKENS (./tokens.css)
    ========================================================================== */
@@ -393,105 +492,6 @@
   if (prefs.theme === 'dark') setTheme('dark');
   setCurrency(prefs.currency || 'USD');
 })();
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nova Design System v3.0 — Enterprise UI Architecture & Studio</title>
-  <link rel="stylesheet" href="./tokens.css" />
-  <link rel="stylesheet" href="./nova.css" />
-</head>
-<body class="nova-scope">
-
-  <header>
-    <div class="brand-logo">
-      <span aria-hidden="true">✦</span>
-      <span>NOVA SYSTEM</span>
-      <span class="pill-badge">v3.0 Studio Edition</span>
-    </div>
-    <div class="header-actions" role="toolbar" aria-label="Brand theme and appearance controls">
-      <button class="nova-btn outline" data-brand-btn="default" aria-pressed="true"><span class="brand-dot" style="background:#4f46e5"></span> Indigo</button>
-      <button class="nova-btn outline" data-brand-btn="emerald" aria-pressed="false"><span class="brand-dot" style="background:#059669"></span> Emerald</button>
-      <button class="nova-btn outline" data-brand-btn="sunset" aria-pressed="false"><span class="brand-dot" style="background:#e11d48"></span> Sunset</button>
-      <button class="nova-btn outline" id="theme-toggle" aria-label="Toggle color mode" aria-pressed="false">☾ / ☀</button>
-      <button class="nova-btn primary" data-open-modal="Nova White-Label Sprint">Start a Sprint</button>
-    </div>
-  </header>
-
-  <div class="layout">
-    <aside aria-label="Documentation navigation">
-      <div class="nav-label">Architecture</div>
-      <a href="#overview">Value &amp; Impact</a>
-      <a href="#foundations">Design Tokens</a>
-      <a href="#components">Live Component Suite</a>
-      <div class="nav-label mt-md">Work With Us</div>
-      <a href="#case-studies">Proven Impact</a>
-      <a href="#services">Sprint Packages</a>
-      <a href="#guidelines">Governance &amp; QA</a>
-    </aside>
-
-    <main>
-      <section id="overview">
-        <div class="hero-card">
-          <span class="pill-badge">Figma-to-Code Automated Pipeline</span>
-          <h1 class="hero-title">Ship cohesive digital products <span class="hero-gradient-text">3x faster</span> with zero design debt.</h1>
-          <p class="section-sub">Multi-brand design systems synced from Figma Variables to production React &amp; CSS—with automated WCAG AA contrast gates. Try switching brands in the top bar.</p>
-          <div class="cta-group">
-            <button class="nova-btn primary" data-open-modal="Discovery Call">Book a Discovery Call →</button>
-            <a href="#components" class="nova-btn outline">Test Live Components</a>
-          </div>
-          <div class="metrics-bar">
-            <div class="metric"><strong>42%</strong><span>Faster UI engineering handoff</span></div>
-            <div class="metric"><strong>100%</strong><span>Automated WCAG AA contrast pass</span></div>
-            <div class="metric"><strong>&lt; 4 KB</strong><span>Zero-dependency CSS token core</span></div>
-            <div class="metric"><strong>Multi-Brand</strong><span>Instant white-label re-theming</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="foundations">
-        <h2>Semantic Design Tokens</h2>
-        <p class="section-sub">Click or press Enter on any token card to copy its CSS variable.</p>
-        <div class="grid-3">
-          <div class="card swatch" role="button" tabindex="0" data-copy="var(--nova-color-brand-primary)">
-            <div class="swatch-color" style="background:var(--nova-color-brand-primary)"><span class="wcag-badge">WCAG AA ✓</span></div>
-            <div class="card-body"><strong>Brand Primary</strong><br><code>--nova-color-brand-primary</code></div>
-          </div>
-          <div class="card swatch" role="button" tabindex="0" data-copy="var(--nova-color-status-success)">
-            <div class="swatch-color" style="background:var(--nova-color-status-success)"><span class="wcag-badge">WCAG AA ✓</span></div>
-            <div class="card-body"><strong>Semantic Success</strong><br><code>--nova-color-status-success</code></div>
-          </div>
-          <div class="card swatch" role="button" tabindex="0" data-copy="var(--nova-color-status-danger)">
-            <div class="swatch-color" style="background:var(--nova-color-status-danger)"><span class="wcag-badge">WCAG AA ✓</span></div>
-            <div class="card-body"><strong>Semantic Danger</strong><br><code>--nova-color-status-danger</code></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="components">
-        <h2>Interactive Component Suite</h2>
-        <p class="section-sub">Inspect production-ready UI primitives, toggle states, and copy clean markup.</p>
-        <div class="playground">
-          <div class="tab-bar" role="tablist">
-            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="buttons">Buttons</button>
-            <button class="tab-btn" role="tab" aria-selected="false" data-tab="inputs">Form Inputs</button>
-            <button class="tab-btn" role="tab" aria-selected="false" data-tab="alerts">Status Alerts</button>
-            <button class="tab-btn" role="tab" aria-selected="false" data-tab="tables">Data Table</button>
-          </div>
-          <div id="stage" class="preview-stage" role="tabpanel" aria-live="polite">
-            <button class="nova-btn primary">Primary Action</button>
-            <button class="nova-btn outline">Secondary</button>
-            <button class="nova-btn primary" disabled>Disabled</button>
-          </div>
-          <div class="flex-between mb-sm">
-            <small class="text-muted fw-600">PRODUCTION MARKUP</small>
-            <button class="nova-btn outline btn-sm" id="copy-code-btn">Copy Code</button>
-          </div>
-          <pre id="code-snippet"><code>&lt;button class="nova-btn primary"&gt;Primary Action&lt;/button&gt;
-&lt;button class="nova-btn outline"&gt;Secondary&lt;/button&gt;</code></pre>
-        </div>
-      </section>
       <section id="case-studies">
         <h2>Proven Client Impact</h2>
         <p class="section-sub">How product teams in Lagos, London, and remote-first startups scale with Nova.</p>
